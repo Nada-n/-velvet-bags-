@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <h2>VelVet_BAGS</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+  </ul>
+</nav>
+
+<!-- Product Details -->
+<section class="details">
+  <div class="details-container">
+    <img id="product-img" src="" alt="product image">
+    <div class="details-info">
+      <h2 id="product-name"></h2>
+      <p id="product-price"></p>
+      <p id="product-desc"></p>
+      <button id="add-to-cart-btn">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const products = [
+  { id: 1, name: "Classic Handbag", price: 50, img: "./imgs/Classic Handbag.jpeg", desc: "Elegant classic handbag perfect for daily use." },
+  { id: 2, name: "Modern Backpack", price: 65, img: "./imgs/Modern Backpack.jpg", desc: "Comfortable and stylish backpack for modern lifestyle." },
+  { id: 3, name: "Luxury Bag", price: 80, img: "./imgs/Luxury Bag.jpg", desc: "Premium luxury bag with high-quality materials." },
+  { id: 4, name: "Elegant Tote", price: 60, img: "./imgs/Elegant Tote.jpg", desc: "Spacious tote bag for everyday elegance." },
+  { id: 5, name: "Mini Crossbody", price: 45, img: "./imgs/Mini Crossbody.jpg", desc: "Small and trendy crossbody bag." },
+  { id: 6, name: "Leather Shoulder Bag", price: 70, img: "./imgs/Leather Shoulder Bag.jpg", desc: "High-quality leather shoulder bag." },
+  { id: 7, name: "Chic Evening Bag", price: 90, img: "./imgs/Chic Evening Bag.jpg", desc: "Perfect for parties and special occasions." },
+  { id: 8, name: "Casual Daily Bag", price: 40, img: "./imgs/Casual Daily Bag.jpg", desc: "Simple and comfortable for everyday use." },
+  { id: 9, name: "Premium Leather Tote", price: 85, img: "./imgs/Premium Leather Tote.jpg", desc: "Luxury tote bag with premium leather." }
+];
+
+function loadProductDetails() {
+  const id = localStorage.getItem("productId");
+  const product = products.find(p => p.id == id);
+
+  if (!product) return; 
+
+  document.getElementById("product-name").innerText = product.name;
+  document.getElementById("product-price").innerText = "$" + product.price;
+  document.getElementById("product-img").src = product.img;
+  document.getElementById("product-desc").innerText = product.desc;
+
+  const addBtn = document.getElementById("add-to-cart-btn");
+  addBtn.onclick = function() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(p => p.id == product.id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(product.name + " added to cart");
+  };
+}
+document.addEventListener("DOMContentLoaded", loadProductDetails);
+</script>
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-section">
+      <h3>VelVet_BAGS</h3>
+      <p>Elegant handbags and accessories for modern lifestyle. Premium quality and style for every occasion.</p>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="./imgs/facebook.jpg" alt="Facebook"></a>
+        <a href="#"><img src="./imgs/insagram.jpg" alt="Instagram"></a>
+        <a href="#"><img src="./imgs/Twitter.jpg" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 VelVet_BAGS All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>

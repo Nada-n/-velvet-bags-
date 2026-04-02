@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VelVet_BAGS - Products</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <h2>VelVet_BAGS</h2>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="cart.html">Cart</a></li>
+  </ul>
+</nav>
+
+<section class="products-container" id="products-container"></section>
+
+<script>
+let products = [
+  { id: 1, name: "Classic Handbag", price: 50, img: "./imgs/Classic Handbag.jpeg" },
+  { id: 2, name: "Modern Backpack", price: 65, img: "./imgs/Modern Backpack.jpg" },
+  { id: 3, name: "Luxury Bag", price: 80, img: "./imgs/Luxury Bag.jpg" },
+  { id: 4, name: "Elegant Tote", price: 60, img: "./imgs/Elegant Tote.jpg" },
+  { id: 5, name: "Mini Crossbody", price: 45, img: "./imgs/Mini Crossbody.jpg" },
+  { id: 6, name: "Leather Shoulder Bag", price: 70, img: "./imgs/Leather Shoulder Bag.jpg" },
+  { id: 7, name: "Chic Evening Bag", price: 90, img: "./imgs/Chic Evening Bag.jpg" },
+  { id: 8, name: "Casual Daily Bag", price: 40, img: "./imgs/Casual Daily Bag.jpg" },
+  { id: 9, name: "Premium Leather Tote", price: 85, img: "./imgs/Premium Leather Tote.jpg" }
+];
+
+let container = document.getElementById("products-container");
+
+products.forEach(p => {
+  let div = document.createElement("div");
+  div.className = "product";
+  div.innerHTML = `
+    <img src="${p.img}" alt="${p.name}" />
+    <h3>${p.name}</h3>
+    <p>$${p.price}</p>
+  `;
+  div.onclick = () => {
+    localStorage.setItem("productId", p.id);
+    window.location.href = "product-details.html";
+  };
+  container.appendChild(div);
+});
+</script>
+
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-section">
+      <h3>VelVet_BAGS</h3>
+      <p>Elegant handbags and accessories for modern lifestyle. Premium quality and style for every occasion.</p>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-section">
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#"><img src="./imgs/facebook.jpg" alt="Facebook"></a>
+        <a href="#"><img src="./imgs/insagram.jpg" alt="Instagram"></a>
+        <a href="#"><img src="./imgs/Twitter.jpg" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 VelVet_BAGS All Rights Reserved.
+  </div>
+</footer>
+
+</body>
+</html>
